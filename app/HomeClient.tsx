@@ -372,7 +372,14 @@ export default function HomeClient() {
             {/* Rotating image panel — images loaded dynamically from /Images/News/ */}
             <div className="relative min-h-[280px] bg-slate-200 lg:min-h-[360px]">
               {carouselImages.length > 0 ? (
-                carouselImages.map((src, i) => (
+                carouselImages.map((src, i) => {
+                  // Only mount the previous, current and next image. Mounting all
+                  // ~138 made every homepage visit download ~25 MB and burned
+                  // through the Vercel Fast Data Transfer allowance.
+                  const n = carouselImages.length;
+                  const cur = newsImageIndex % n;
+                  if (i !== cur && i !== (cur + 1) % n && i !== (cur - 1 + n) % n) return null;
+                  return (
                   <img
                     key={src}
                     src={src}
@@ -387,7 +394,8 @@ export default function HomeClient() {
                       transition: "opacity 0.9s ease",
                     }}
                   />
-                ))
+                  );
+                })
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-sky-900 to-sky-950" />
               )}
