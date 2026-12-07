@@ -227,11 +227,9 @@ export default function DirectorySignupPage() {
   // account-type chooser has no spare column, and a promo there would
   // compete with the four cards.
   //
-  // PAUSED (2026-09-02, owner request) — the promo is switched off on signup for
-  // now. Both placements (desktop right rail + phone/tablet popup) hang off this
-  // one flag, so restoring it is a single-line change back to:
-  //   const showPromo = accountType === "directory";
-  const showPromo = false;
+  // Both placements (desktop right rail + phone/tablet popup) hang off this one
+  // flag. Paused 2026-09-02, switched back on 2026-12-08 (owner request).
+  const showPromo = accountType === "directory";
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
