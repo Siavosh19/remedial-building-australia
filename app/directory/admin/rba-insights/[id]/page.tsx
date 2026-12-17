@@ -5,6 +5,7 @@ import Link from "next/link";
 import { InsightEditor } from "../InsightEditor";
 import DeleteInsightButton from "./DeleteInsightButton";
 import ShareToSocialButton from "./ShareToSocialButton";
+import EmailSubscribersButton from "./EmailSubscribersButton";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,7 @@ export default async function EditInsightPage({ params }: { params: Promise<{ id
         </div>
         <div className="flex items-start gap-3">
           <ShareToSocialButton id={article.id} status={article.status} />
+          <EmailSubscribersButton id={article.id} status={article.status} />
           <DeleteInsightButton id={article.id} />
         </div>
       </div>
